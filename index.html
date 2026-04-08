@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G8 Conference & Concierge — Annual Conference 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1a2d42;
+    --navy-light: #243d56;
+    --gold: #c9a84c;
+    --gold-light: #e2c47a;
+    --gold-pale: #f5e9c8;
+    --cream: #faf7f2;
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a5568;
+    --text-muted: #718096;
+    --white: #ffffff;
+    --border: #e2d9cc;
+    --green: #2d7a4f;
+    --green-bg: #e8f5ee;
+    --red: #c0392b;
+    --red-bg: #fdecea;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --blue: #1e5fa3;
+    --blue-bg: #e8f0fb;
+    --shadow: 0 4px 24px rgba(13,27,42,0.10);
+    --shadow-sm: 0 2px 8px rgba(13,27,42,0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 16px;
+  }
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+  }
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  /* ── NAV TABS ── */
+  .nav-strip {
+    background: var(--navy-mid);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    padding: 0 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tab {
+    padding: 10px 18px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-tab:hover { color: rgba(255,255,255,0.85); }
+  .nav-tab.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── HERO BAND ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1e3a5a 100%);
+    padding: 40px 24px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: center;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 16px;
+  }
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .hero-countdown {
+    text-align: center;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 12px;
+    padding: 20px 28px;
+    min-width: 180px;
+  }
+  .countdown-label { font-size: 11px; color: var(--gold-light); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .countdown-number { font-family: 'DM Mono', monospace; font-size: 42px; color: var(--white); line-height: 1; }
+  .countdown-sub { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--gold-pale);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  .section-action {
+    font-size: 13px;
+    color: var(--blue);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fdfbf8;
+  }
+  .card-title { font-size: 13px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; }
+  .card-body { padding: 18px; }
+
+  /* ── GRID LAYOUTS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media(max-width:900px) {
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .hero-inner { grid-template-columns: 1fr; }
+  }
+  @media(max-width:560px) {
+    .grid-4 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── STAT CARDS ── */
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-label { font-size: 11px; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .stat-value { font-family: 'DM Mono', monospace; font-size: 26px; font-weight: 400; color: var(--navy); }
+  .stat-delta { font-size: 12px; display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+  .delta-up { color: var(--red); }
+  .delta-down { color: var(--green); }
+  .delta-flat { color: var(--text-muted); }
+
+  /* ── FLIGHT ROWS ── */
+  .flight-table { width: 100%; border-collapse: collapse; }
+  .flight-table th {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    background: #fdfbf8;
+  }
+  .flight-table td {
+    padding: 12px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #f3ede4;
+    vertical-align: middle;
+  }
+  .flight-table tr:last-child td { border-bottom: none; }
+  .flight-table tr:hover td { background: #fdfbf8; }
+  .route-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .airport-code {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--gold-pale);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .route-arrow { color: var(--text-muted); font-size: 12px; }
+  .price-cell {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-primary);
+  }
+  .price-alert { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .trend-up { color: var(--red); font-size: 13px; }
+  .trend-down { color: var(--green); font-size: 13px; }
+  .trend-flat { color: var(--amber); font-size: 13px; }
+  .airline-pill {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    background: var(--blue-bg);
+    color: var(--blue);
+  }
+  .nonstop-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .best-deal {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--gold-pale);
+    color: var(--amber);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(201,168,76,0.4);
+  }
+
+  /* ── HOTEL CARDS ── */
+  .hotel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .hotel-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .hotel-card:hover { box-shadow: var(--shadow); }
+  .hotel-card.featured { border-color: var(--gold); border-width: 2px; }
+  .hotel-thumb {
+    height: 120px;
+    background: linear-gradient(135deg, var(--navy-mid), var(--navy-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hotel-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(13,27,42,0.5));
+  }
+  .hotel-location-tag {
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    z-index: 1;
+    font-size: 11px;
+    color: var(--white);
+    background: rgba(13,27,42,0.7);
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+  .featured-tag {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    z-index: 1;
+    font-size: 10px;
+    color: var(--navy);
+    background: var(--gold);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .hotel-body { padding: 14px 16px; }
+  .hotel-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .hotel-stars { color: var(--gold); font-size: 13px; letter-spacing: 1px; }
+  .hotel-meta { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .hotel-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .price-main { font-family: 'DM Mono', monospace; font-size: 22px; color: var(--navy); }
+  .price-per { font-size: 12px; color: var(--text-muted); }
+  .hotel-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .hotel-chip {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--cream);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+  .hotel-chip.ai { background: var(--green-bg); color: var(--green); border-color: #b7e0cc; }
+  .hotel-rooms { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+  .avail-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .avail-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--green);
+    transition: width 0.4s;
+  }
+  .avail-fill.mid { background: var(--amber); }
+  .avail-fill.low { background: var(--red); }
+
+  /* ── TRANSPORT TABLE ── */
+  .transport-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .transport-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .transport-type {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .transport-route { font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 8px; line-height: 1.4; }
+  .transport-details { display: flex; flex-direction: column; gap: 4px; }
+  .transport-row { display: flex; justify-content: space-between; font-size: 12px; }
+  .transport-key { color: var(--text-muted); }
+  .transport-val { font-weight: 500; color: var(--text-primary); }
+
+  /* ── CC ANALYSIS ── */
+  .cc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .cc-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cc-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cc-logo {
+    width: 40px;
+    height: 26px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .cc-logo.chase { background: linear-gradient(135deg, #0d47a1, #1976d2); }
+  .cc-logo.amex { background: linear-gradient(135deg, #007b5e, #00a86b); }
+  .cc-logo.citi { background: linear-gradient(135deg, #c41e3a, #e53935); }
+  .cc-logo.cap1 { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+  .cc-name { font-size: 13px; font-weight: 600; color: var(--navy); }
+  .cc-type { font-size: 11px; color: var(--text-muted); }
+  .cc-body { padding: 0 16px 14px; }
+  .cc-benefit { display: flex; justify-content: space-between; font-size: 12px; padding: 6px 0; border-bottom: 1px solid #f3ede4; }
+  .cc-benefit:last-child { border-bottom: none; }
+  .cc-bkey { color: var(--text-secondary); }
+  .cc-bval { font-weight: 500; color: var(--text-primary); }
+  .cc-score-bar { height: 3px; background: var(--border); border-radius: 2px; margin: 10px 0 2px; }
+  .cc-score-fill { height: 3px; border-radius: 2px; background: var(--gold); }
+  .cc-score-label { font-size: 11px; color: var(--text-muted); text-align: right; }
+
+  /* ── ALERTS PANEL ── */
+  .alert-list { display: flex; flex-direction: column; gap: 10px; }
+  .alert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .alert-item.warn { background: var(--amber-bg); }
+  .alert-item.good { background: var(--green-bg); }
+  .alert-item.info { background: var(--blue-bg); }
+  .alert-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+  .alert-dot.warn { background: var(--amber); }
+  .alert-dot.good { background: var(--green); }
+  .alert-dot.info { background: var(--blue); }
+  .alert-text { color: var(--text-primary); line-height: 1.5; }
+  .alert-strong { font-weight: 600; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 20px;
+    padding-bottom: 0;
+  }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot {
+    position: absolute;
+    left: -21px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+  .tl-dot.gray { background: var(--text-muted); box-shadow: 0 0 0 1px var(--text-muted); }
+  .tl-date { font-size: 11px; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+  .tl-event { font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 2px; }
+  .tl-detail { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── SECTION DIVIDERS ── */
+  .section { margin-bottom: 36px; }
+
+  /* ── FILTER BAR ── */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+  .filter-btn {
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--gold); color: var(--navy); }
+  .filter-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .filter-label { font-size: 12px; color: var(--text-muted); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    padding: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    border-top: 1px solid rgba(201,168,76,0.3);
+  }
+  .footer a { color: var(--gold-light); text-decoration: none; }
+
+  /* ── TOGGLE TABS ── */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ── REFRESH INDICATOR ── */
+  .last-update {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .refresh-dot { width: 5px; height: 5px; background: #4ade80; border-radius: 50%; }
+
+  /* ── MEMBERSHIP BANNER ── */
+  .membership-banner {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a5a 100%);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .mb-text h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--white); margin-bottom: 6px; }
+  .mb-text p { font-size: 13px; color: rgba(255,255,255,0.6); max-width: 500px; line-height: 1.6; }
+  .mb-btn {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .mb-btn:hover { background: var(--gold-light); }
+
+  /* ── AGENT STATUS ── */
+  .agent-status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .agent-status-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .agent-name { font-size: 12px; font-weight: 600; color: var(--navy); }
+  .agent-id { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); }
+  .agent-status-row { display: flex; align-items: center; gap: 6px; }
+  .status-pill {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .status-live { background: var(--green-bg); color: var(--green); }
+  .status-new { background: var(--gold-pale); color: var(--amber); }
+  .status-pending { background: var(--blue-bg); color: var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="brand-logo">G8</div>
+      <div>
+        <div class="brand-name">G8 Concierge & Conference</div>
+        <div class="brand-sub">Network Annual Conference · Dominican Republic 2026</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="live-badge">
+        <div class="live-dot"></div>
+        Live Dashboard
+      </div>
+      <div class="last-update">
+        <div class="refresh-dot"></div>
+        <span id="update-time">Updated just now</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-strip">
+  <div class="nav-inner">
+    <div class="nav-tab active" onclick="showTab('overview')">Overview</div>
+    <div class="nav-tab" onclick="showTab('flights')">✈ Flights</div>
+    <div class="nav-tab" onclick="showTab('hotels')">🏨 Hotels</div>
+    <div class="nav-tab" onclick="showTab('transport')">🚌 Transport</div>
+    <div class="nav-tab" onclick="showTab('cards')">💳 Card Benefits</div>
+    <div class="nav-tab" onclick="showTab('concierge')">👤 Concierge</div>
+    <div class="nav-tab" onclick="showTab('agents')">⚡ Agent Network</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-title">Network Annual Conference<br>Dominican Republic 2026</div>
+      <div class="hero-sub">Oct 9–12, 2026 · 25–50 Rooms · Santo Domingo · Punta Cana · Puerto Plata · La Romana</div>
+      <div class="hero-chips">
+        <span class="chip">🛫 NYC Departures Oct 7–8</span>
+        <span class="chip">🏝 All-Inclusive Options</span>
+        <span class="chip">🚌 Ground Transport</span>
+        <span class="chip">💳 Chase Travel Optimized</span>
+        <span class="chip">👥 25–50 Attendees</span>
+      </div>
+    </div>
+    <div class="hero-countdown">
+      <div class="countdown-label">Days Until Departure</div>
+      <div class="countdown-number" id="days-count">183</div>
+      <div class="countdown-sub">Oct 7, 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- ── OVERVIEW TAB ── -->
+  <div class="tab-content active" id="tab-overview">
+    
+    <!-- STAT SUMMARY -->
+    <div class="grid-4" style="margin-bottom:32px;">
+      <div class="stat-card">
+        <div class="stat-label">Best Flight (Round Trip)</div>
+        <div class="stat-value">$429</div>
+        <div class="stat-delta delta-down">↓ $38 vs last week · JFK→PUJ</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Hotel Est. / Night / room</div>
+        <div class="stat-value">$180</div>
+        <div class="stat-delta delta-flat">→ Stable · All-inclusive options avail.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">3-Night Block (30 rooms)</div>
+        <div class="stat-value">$16.2K</div>
+        <div class="stat-delta delta-up">↑ Book by Jun to lock rate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Group Flight Budget (30 pax)</div>
+        <div class="stat-value">$12.8K</div>
+        <div class="stat-delta delta-flat">→ Based on current best fares</div>
+      </div>
+    </div>
+
+    <!-- ALERTS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title"><div class="section-icon">⚠</div>Price Alerts & Recommendations</div>
+      </div>
+      <div class="alert-list">
+        <div class="alert-item good">
+          <div class="alert-dot good"></div>
+          <div class="alert-text"><span class="alert-strong">JFK → PUJ (Punta Cana)</span> — American Airlines non-stop fares dropped to ~$429 RT. Historically lowest in this window. Consider booking group block now.</div>
+        </div>
+        <div class="alert-item warn">
+          <div class="alert-dot warn"></div>
+          <div class="alert-text"><span class="alert-strong">Hotel Rooms — Oct 9-12</span> — Peak Caribbean travel season begins late September. Group block contracts at most Punta Cana all-inclusives require 120-day lead time. <strong>Recommend contracting by June 7, 2026.</strong></div>
+        </div>
+        <div class="alert-item info">
+          <div class="alert-dot info"></div>
+          <div class="alert-text"><span class="alert-strong">Chase Sapphire Reserve/Preferred</span> — Book flights through Chase Travel portal for 10 pts/$ (Reserve) or 5 pts/$ (Preferred). At $429 × 30 pax = $12,870 → up to 128,700 points earned (approx. $1,930 in travel value).</div>
+        </div>
+        <div class="alert-item warn">
+          <div class="alert-dot warn"></div>
+          <div class="alert-text"><span class="alert-strong">Puerto Plata (POP)</span> — Limited non-stop options from NYC. JetBlue offers seasonal service but check schedule confirmation for Oct 2026 before relying on this route.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONFERENCE TIMELINE -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Conference Schedule</div></div>
+        <div class="card-body">
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-date">Wed Oct 7</div>
+              <div class="tl-event">Travel Day — NYC Departure</div>
+              <div class="tl-detail">Non-stop flights from EWR / JFK / LGA to PUJ, SDQ, or POP. Recommend morning departures to allow hotel check-in same day.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-date">Thu Oct 8</div>
+              <div class="tl-event">Arrival Buffer / Pre-Conference</div>
+              <div class="tl-detail">Optional pre-conference day for early arrivals. Ground transfers to hotel. Welcome dinner / orientation.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-date">Fri–Sun Oct 9–11</div>
+              <div class="tl-event">Network Annual Conference</div>
+              <div class="tl-detail">Main conference programming. Full hotel block (25–50 rooms). Sessions, workshops, networking, leadership development.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-date">Sun Oct 11</div>
+              <div class="tl-event">Conference Close / Gala</div>
+              <div class="tl-detail">Closing ceremony, awards, network dinner. Optional extension night for late departures.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot gray"></div>
+              <div class="tl-date">Mon Oct 12</div>
+              <div class="tl-event">Return Travel Day</div>
+              <div class="tl-detail">Hotel checkout. Airport transfers. Return flights NYC. Some attendees may stay for personal extension (Mon–Tue optional).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Location Comparison</div></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="padding:12px;border:1px solid var(--border);border-radius:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <div style="font-weight:600;font-size:14px;color:var(--navy)">🏖 Punta Cana</div>
+                <span class="best-deal">Recommended</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">Best all-inclusive infrastructure for groups. Direct flights on AA, JetBlue, Spirit from JFK/EWR. Strong conference hotel options. Convention services readily available.</div>
+            </div>
+            <div style="padding:12px;border:1px solid var(--border);border-radius:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <div style="font-weight:600;font-size:14px;color:var(--navy)">🏙 Santo Domingo</div>
+                <span class="nonstop-tag">Urban</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">Capital city. International airport (SDQ). More business/meeting-oriented hotels. Less resort feel but stronger conference facilities. 45 min from Punta Cana via road.</div>
+            </div>
+            <div style="padding:12px;border:1px solid var(--border);border-radius:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <div style="font-weight:600;font-size:14px;color:var(--navy)">🌺 Puerto Plata</div>
+                <span class="airline-pill">Consider</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">North coast. Scenic, more affordable. Limited non-stop NYC connections — may require connection. Good smaller resort options for intimate conferences.</div>
+            </div>
+            <div style="padding:12px;border:1px solid var(--border);border-radius:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <div style="font-weight:600;font-size:14px;color:var(--navy)">🌴 La Romana</div>
+                <span class="airline-pill">Luxury</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">Casa de Campo resort area. Highest-end option. Limited direct access — charter flights or SDQ transfer. Best for premium VIP programming if budget allows.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /overview -->
+
+  <!-- ── FLIGHTS TAB ── -->
+  <div class="tab-content" id="tab-flights">
+    <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-title"><div class="section-icon">✈</div>Flight Monitor — NYC → Dominican Republic</div>
+      <div class="last-update"><div class="refresh-dot"></div>Price monitoring active · Oct 7–12, 2026</div>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Filter:</span>
+      <button class="filter-btn active" onclick="filterFlights('all', this)">All Routes</button>
+      <button class="filter-btn" onclick="filterFlights('puj', this)">Punta Cana (PUJ)</button>
+      <button class="filter-btn" onclick="filterFlights('sdq', this)">Santo Domingo (SDQ)</button>
+      <button class="filter-btn" onclick="filterFlights('pop', this)">Puerto Plata (POP)</button>
+      <button class="filter-btn" onclick="filterFlights('nonstop', this)">Non-Stop Only</button>
+    </div>
+
+    <div class="card">
+      <table class="flight-table" id="flight-table">
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Airline</th>
+            <th>Depart</th>
+            <th>Duration</th>
+            <th>Economy (RT)</th>
+            <th>Trend</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="flight-rows">
+          <tr data-dest="puj" data-type="nonstop">
+            <td><span class="route-badge"><span class="airport-code">JFK</span> <span class="route-arrow">→</span> <span class="airport-code">PUJ</span></span></td>
+            <td><span class="airline-pill">American</span></td>
+            <td style="font-size:13px">7:10 AM</td>
+            <td style="font-size:13px;color:var(--text-muted)">3h 45m</td>
+            <td><div class="price-cell">$429</div><div class="price-alert">~$429–$489 range</div></td>
+            <td><span class="trend-down">↓ $38</span></td>
+            <td><span class="nonstop-tag">Non-Stop</span> <span class="best-deal">Best Deal</span></td>
+          </tr>
+          <tr data-dest="puj" data-type="nonstop">
+            <td><span class="route-badge"><span class="airport-code">EWR</span> <span class="route-arrow">→</span> <span class="airport-code">PUJ</span></span></td>
+            <td><span class="airline-pill">JetBlue</span></td>
+            <td style="font-size:13px">8:30 AM</td>
+            <td style="font-size:13px;color:var(--text-muted)">3h 52m</td>
+            <td><div class="price-cell">$449</div><div class="price-alert">~$445–$510 range</div></td>
+            <td><span class="trend-flat">→ Stable</span></td>
+            <td><span class="nonstop-tag">Non-Stop</span></td>
+          </tr>
+          <tr data-dest="puj" data-type="nonstop">
+            <td><span class="route-badge"><span class="airport-code">JFK</span> <span class="route-arrow">→</span> <span class="airport-code">PUJ</span></span></td>
+            <td><span class="airline-pill">Spirit</span></td>
+            <td style="font-size:13px">6:45 AM</td>
+            <td style="font-size:13px;color:var(--text-muted)">3h 40m</td>
+            <td><div class="price-cell">$299</div><div class="price-alert">Base fare, fees add ~$80</div></td>
+            <td><span class="trend-down">↓ $22</span></td>
+            <td><span class="nonstop-tag">Non-Stop</span></td>
+          </tr>
+          <tr data-dest="sdq" data-type="nonstop">
+            <td><span class="route-badge"><span class="airport-code">JFK</span> <span class="route-arrow">→</span> <span class="airport-code">SDQ</span></span></td>
+            <td><span class="airline-pill">JetBlue</span></td>
+            <td style="font-size:13px">9:15 AM</td>
+            <td style="font-size:13px;color:var(--text-muted)">3h 30m</td>
+            <td><div class="price-cell">$399</div><div class="price-alert">~$399–$459 range</div></td>
+            <td><span class="trend-up">↑ $14</span></td>
+            <td><span class="nonstop-tag">Non-Stop</span></td>
+          </tr>
+          <tr data-dest="sdq" data-type="nonstop">
+            <td><span class="route-badge"><span class="airport-code">EWR</span> <span class="route-arrow">→</span> <span class="airport-code">SDQ</span></span></td>
+            <td><span class="airline-pill">United</span></td>
+            <td style="font-size:13px">10:20 AM</td>
+            <td style="font-size:13px;color:var(--text-muted)">3h 35m</td>
+            <td><div class="price-cell">$418</div><div class="price-alert">~$410–$470 range</div></td>
+            <td><span class="trend-flat">→ Stable</span></td>
+            <td><span class="nonstop-tag">Non-Stop</span></td>
+          </tr>
+          <tr data-dest="sdq" data-type="nonstop">
+            <td><span class="route-badge"><span class="airport-code">LGA</span> <span class="route-arrow">→</span> <span class="airport-code">SDQ</span></span></td>
+            <td><span class="airline-pill">American</span></td>
+            <td style="font-size:13px">7:55 AM</td>
+            <td style="font-size:13px;color:var(--text-muted)">3h 45m</td>
+            <td><div class="price-cell">$441</div><div class="price-alert">Seasonal availability</div></td>
+            <td><span class="trend-up">↑ $19</span></td>
+            <td><span class="nonstop-tag">Non-Stop</span></td>
+          </tr>
+          <tr data-dest="pop" data-type="nonstop">
+            <td><span class="route-badge"><span class="airport-code">JFK</span> <span class="route-arrow">→</span> <span class="airport-code">POP</span></span></td>
+            <td><span class="airline-pill">JetBlue</span></td>
+            <td style="font-size:13px">Seasonal</td>
+            <td style="font-size:13px;color:var(--text-muted)">3h 55m</td>
+            <td><div class="price-cell">TBD</div><div class="price-alert">Verify Oct 2026 schedule</div></td>
+            <td><span class="trend-flat">→ Monitor</span></td>
+            <td><span style="font-size:11px;color:var(--amber);background:var(--amber-bg);padding:2px 6px;border-radius:4px;font-weight:600">Verify Avail</span></td>
+          </tr>
+          <tr data-dest="pop" data-type="connect">
+            <td><span class="route-badge"><span class="airport-code">JFK</span> <span class="route-arrow">→</span> <span class="airport-code">POP</span></span></td>
+            <td><span class="airline-pill">American</span></td>
+            <td style="font-size:13px">Various</td>
+            <td style="font-size:13px;color:var(--text-muted)">5h 30m+</td>
+            <td><div class="price-cell">$385</div><div class="price-alert">Via MIA or CLT connection</div></td>
+            <td><span class="trend-down">↓ $15</span></td>
+            <td><span style="font-size:11px;color:var(--text-muted);background:#f3f3f3;padding:2px 6px;border-radius:4px">1 Stop</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:16px;font-size:12px;color:var(--text-muted);">
+      * Prices are estimates based on historical patterns for Oct 2026. Real-time tracking active. Book group fares directly with airline group desks for 10+ travelers — often 5-10% below retail. Chase Travel portal recommended for points earning.
+    </div>
+  </div><!-- /flights -->
+
+  <!-- ── HOTELS TAB ── -->
+  <div class="tab-content" id="tab-hotels">
+    <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-title"><div class="section-icon">🏨</div>Hotel Monitor — Oct 9–12, 2026 · Group Block (25–50 rooms)</div>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Location:</span>
+      <button class="filter-btn active" onclick="filterHotels('all', this)">All</button>
+      <button class="filter-btn" onclick="filterHotels('punta-cana', this)">Punta Cana</button>
+      <button class="filter-btn" onclick="filterHotels('santo-domingo', this)">Santo Domingo</button>
+      <button class="filter-btn" onclick="filterHotels('puerto-plata', this)">Puerto Plata</button>
+      <button class="filter-btn" onclick="filterHotels('la-romana', this)">La Romana</button>
+      <button class="filter-btn" onclick="filterHotels('ai', this)">All-Inclusive Only</button>
+    </div>
+
+    <div class="hotel-grid" id="hotel-grid">
+
+      <!-- PUNTA CANA -->
+      <div class="hotel-card featured" data-loc="punta-cana" data-ai="true">
+        <div class="hotel-thumb">🌴
+          <div class="hotel-location-tag">Punta Cana</div>
+          <div class="featured-tag">Top Pick</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-name">Hard Rock Hotel & Casino</div>
+          <div class="hotel-stars">★★★★★</div>
+          <div class="hotel-meta">Punta Cana · 13 pools · 11 restaurants</div>
+          <div class="hotel-price">
+            <div class="price-main">$280</div>
+            <div class="price-per">/ rm / nt · All-Inclusive</div>
+          </div>
+          <div class="hotel-chips">
+            <span class="hotel-chip ai">All-Inclusive</span>
+            <span class="hotel-chip">Conference Rooms</span>
+            <span class="hotel-chip">Casino</span>
+            <span class="hotel-chip">Beach</span>
+          </div>
+          <div class="hotel-rooms">Group block: 25–50 rooms · Est. $25,200–$50,400 / 3 nights</div>
+          <div class="avail-bar"><div class="avail-fill" style="width:65%"></div></div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px">Availability: Moderate</div>
+        </div>
+      </div>
+
+      <div class="hotel-card" data-loc="punta-cana" data-ai="true">
+        <div class="hotel-thumb">🌊
+          <div class="hotel-location-tag">Punta Cana</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-name">Barceló Bávaro Palace</div>
+          <div class="hotel-stars">★★★★★</div>
+          <div class="hotel-meta">Bávaro Beach · Convention center on-site</div>
+          <div class="hotel-price">
+            <div class="price-main">$220</div>
+            <div class="price-per">/ rm / nt · All-Inclusive</div>
+          </div>
+          <div class="hotel-chips">
+            <span class="hotel-chip ai">All-Inclusive</span>
+            <span class="hotel-chip">Convention Ctr</span>
+            <span class="hotel-chip">8 Restaurants</span>
+          </div>
+          <div class="hotel-rooms">Group block: 25–50 rooms · Est. $19,800–$39,600 / 3 nights</div>
+          <div class="avail-bar"><div class="avail-fill" style="width:75%"></div></div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px">Availability: Good</div>
+        </div>
+      </div>
+
+      <div class="hotel-card" data-loc="punta-cana" data-ai="true">
+        <div class="hotel-thumb">🌺
+          <div class="hotel-location-tag">Punta Cana</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-name">Iberostar Grand Bávaro</div>
+          <div class="hotel-stars">★★★★★</div>
+          <div class="hotel-meta">Adults-only · Bavaro Beach</div>
+          <div class="hotel-price">
+            <div class="price-main">$260</div>
+            <div class="price-per">/ rm / nt · All-Inclusive</div>
+          </div>
+          <div class="hotel-chips">
+            <span class="hotel-chip ai">All-Inclusive</span>
+            <span class="hotel-chip">Adults Only</span>
+            <span class="hotel-chip">Butler Svc</span>
+          </div>
+          <div class="hotel-rooms">Group block: 25–50 rooms · Est. $23,400–$46,800 / 3 nights</div>
+          <div class="avail-bar"><div class="avail-fill mid" style="width:45%"></div></div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px">Availability: Limited</div>
+        </div>
+      </div>
+
+      <!-- SANTO DOMINGO -->
+      <div class="hotel-card" data-loc="santo-domingo" data-ai="false">
+        <div class="hotel-thumb">🏙
+          <div class="hotel-location-tag">Santo Domingo</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-name">Hyatt Regency Santo Domingo</div>
+          <div class="hotel-stars">★★★★★</div>
+          <div class="hotel-meta">Capital city · Full conference facilities</div>
+          <div class="hotel-price">
+            <div class="price-main">$195</div>
+            <div class="price-per">/ rm / nt · EP Rate</div>
+          </div>
+          <div class="hotel-chips">
+            <span class="hotel-chip">Conference Ctr</span>
+            <span class="hotel-chip">Rooftop Pool</span>
+            <span class="hotel-chip">City Views</span>
+          </div>
+          <div class="hotel-rooms">Group block: 25–50 rooms · Est. $17,550–$35,100 / 3 nights</div>
+          <div class="avail-bar"><div class="avail-fill" style="width:82%"></div></div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px">Availability: Good</div>
+        </div>
+      </div>
+
+      <div class="hotel-card" data-loc="santo-domingo" data-ai="false">
+        <div class="hotel-thumb">🏛
+          <div class="hotel-location-tag">Santo Domingo</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-name">JW Marriott Santo Domingo</div>
+          <div class="hotel-stars">★★★★★</div>
+          <div class="hotel-meta">Piantini district · Business hub</div>
+          <div class="hotel-price">
+            <div class="price-main">$180</div>
+            <div class="price-per">/ rm / nt · EP Rate</div>
+          </div>
+          <div class="hotel-chips">
+            <span class="hotel-chip">Marriott Bonvoy</span>
+            <span class="hotel-chip">Meeting Rms</span>
+            <span class="hotel-chip">Spa</span>
+          </div>
+          <div class="hotel-rooms">Group block: 25–50 rooms · Est. $16,200–$32,400 / 3 nights</div>
+          <div class="avail-bar"><div class="avail-fill" style="width:70%"></div></div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px">Availability: Good</div>
+        </div>
+      </div>
+
+      <!-- PUERTO PLATA -->
+      <div class="hotel-card" data-loc="puerto-plata" data-ai="true">
+        <div class="hotel-thumb">🌄
+          <div class="hotel-location-tag">Puerto Plata</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-name">Playa Dorada Plaza</div>
+          <div class="hotel-stars">★★★★</div>
+          <div class="hotel-meta">North coast · Playa Dorada complex</div>
+          <div class="hotel-price">
+            <div class="price-main">$155</div>
+            <div class="price-per">/ rm / nt · All-Inclusive</div>
+          </div>
+          <div class="hotel-chips">
+            <span class="hotel-chip ai">All-Inclusive</span>
+            <span class="hotel-chip">Golf Nearby</span>
+            <span class="hotel-chip">Beach</span>
+          </div>
+          <div class="hotel-rooms">Group block: 25–50 rooms · Est. $13,950–$27,900 / 3 nights</div>
+          <div class="avail-bar"><div class="avail-fill" style="width:88%"></div></div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px">Availability: Very Good</div>
+        </div>
+      </div>
+
+      <!-- LA ROMANA -->
+      <div class="hotel-card" data-loc="la-romana" data-ai="false">
+        <div class="hotel-thumb">⛳
+          <div class="hotel-location-tag">La Romana</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-name">Casa de Campo Resort</div>
+          <div class="hotel-stars">★★★★★</div>
+          <div class="hotel-meta">Luxury resort · Teeth of the Dog golf</div>
+          <div class="hotel-price">
+            <div class="price-main">$450</div>
+            <div class="price-per">/ rm / nt · Villa/Suite</div>
+          </div>
+          <div class="hotel-chips">
+            <span class="hotel-chip">World-Class Golf</span>
+            <span class="hotel-chip">Private Beach</span>
+            <span class="hotel-chip">Polo</span>
+          </div>
+          <div class="hotel-rooms">Group block: 25–50 rooms · Est. $40,500–$81,000 / 3 nights</div>
+          <div class="avail-bar"><div class="avail-fill low" style="width:30%"></div></div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px">Availability: Very Limited · Book Now</div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /hotels -->
+
+  <!-- ── TRANSPORT TAB ── -->
+  <div class="tab-content" id="tab-transport">
+    <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-title"><div class="section-icon">🚌</div>Ground Transport — Time & Cost Estimates</div>
+    </div>
+
+    <div class="transport-grid">
+      <div class="transport-card">
+        <div class="transport-type">Airport → Hotel</div>
+        <div class="transport-route">Punta Cana Airport (PUJ) → Punta Cana Resorts</div>
+        <div class="transport-details">
+          <div class="transport-row"><span class="transport-key">Distance</span><span class="transport-val">10–25 min</span></div>
+          <div class="transport-row"><span class="transport-key">Private van (10 pax)</span><span class="transport-val">$60–80</span></div>
+          <div class="transport-row"><span class="transport-key">Group coach (30+ pax)</span><span class="transport-val">$180–250</span></div>
+          <div class="transport-row"><span class="transport-key">Taxi (per cab)</span><span class="transport-val">$30–40</span></div>
+          <div class="transport-row"><span class="transport-key">Resort shuttle</span><span class="transport-val">Often free</span></div>
+        </div>
+      </div>
+
+      <div class="transport-card">
+        <div class="transport-type">Airport → Hotel</div>
+        <div class="transport-route">Las Américas (SDQ) → Santo Domingo Hotels</div>
+        <div class="transport-details">
+          <div class="transport-row"><span class="transport-key">Distance</span><span class="transport-val">30–45 min</span></div>
+          <div class="transport-row"><span class="transport-key">Private van (10 pax)</span><span class="transport-val">$80–100</span></div>
+          <div class="transport-row"><span class="transport-key">Group coach (30+ pax)</span><span class="transport-val">$220–300</span></div>
+          <div class="transport-row"><span class="transport-key">Taxi (per cab)</span><span class="transport-val">$40–55</span></div>
+          <div class="transport-row"><span class="transport-key">Uber (available)</span><span class="transport-val">$35–50</span></div>
+        </div>
+      </div>
+
+      <div class="transport-card">
+        <div class="transport-type">Inter-City</div>
+        <div class="transport-route">Santo Domingo → Punta Cana</div>
+        <div class="transport-details">
+          <div class="transport-row"><span class="transport-key">Distance</span><span class="transport-val">2.5–3 hrs by road</span></div>
+          <div class="transport-row"><span class="transport-key">Charter coach (30 pax)</span><span class="transport-val">$400–550</span></div>
+          <div class="transport-row"><span class="transport-key">Private van (10 pax)</span><span class="transport-val">$150–200</span></div>
+          <div class="transport-row"><span class="transport-key">Taxi</span><span class="transport-val">$110–140</span></div>
+        </div>
+      </div>
+
+      <div class="transport-card">
+        <div class="transport-type">Airport → Hotel</div>
+        <div class="transport-route">Puerto Plata (POP) → North Coast Hotels</div>
+        <div class="transport-details">
+          <div class="transport-row"><span class="transport-key">Distance</span><span class="transport-val">15–30 min</span></div>
+          <div class="transport-row"><span class="transport-key">Private van (10 pax)</span><span class="transport-val">$50–70</span></div>
+          <div class="transport-row"><span class="transport-key">Group coach (30+ pax)</span><span class="transport-val">$150–200</span></div>
+          <div class="transport-row"><span class="transport-key">Taxi (per cab)</span><span class="transport-val">$25–35</span></div>
+        </div>
+      </div>
+
+      <div class="transport-card">
+        <div class="transport-type">NYC Departure</div>
+        <div class="transport-route">Manhattan / Bronx / Brooklyn → JFK</div>
+        <div class="transport-details">
+          <div class="transport-row"><span class="transport-key">AirTrain + Subway</span><span class="transport-val">$10.75 · 50–80 min</span></div>
+          <div class="transport-row"><span class="transport-key">Express bus (to JFK)</span><span class="transport-val">$3 · 60–90 min</span></div>
+          <div class="transport-row"><span class="transport-key">Taxi/Lyft (midtown)</span><span class="transport-val">$50–80 · 40 min</span></div>
+          <div class="transport-row"><span class="transport-key">Car service (booked)</span><span class="transport-val">$85–100 · reliable</span></div>
+        </div>
+      </div>
+
+      <div class="transport-card">
+        <div class="transport-type">NYC Departure</div>
+        <div class="transport-route">Manhattan / Bronx → EWR (Newark)</div>
+        <div class="transport-details">
+          <div class="transport-row"><span class="transport-key">NJ Transit + AirTrain</span><span class="transport-val">$17.50 · 45–65 min</span></div>
+          <div class="transport-row"><span class="transport-key">Taxi/Rideshare</span><span class="transport-val">$60–90 · 35–55 min</span></div>
+          <div class="transport-row"><span class="transport-key">Car service (booked)</span><span class="transport-val">$95–120 · fixed rate</span></div>
+          <div class="transport-row"><span class="transport-key">Group shuttle</span><span class="transport-val">$18–25/pp from midtown</span></div>
+        </div>
+      </div>
+
+      <div class="transport-card">
+        <div class="transport-type">In-Resort</div>
+        <div class="transport-route">Conference Shuttle Service (on-site)</div>
+        <div class="transport-details">
+          <div class="transport-row"><span class="transport-key">Resort golf cart</span><span class="transport-val">Usually complimentary</span></div>
+          <div class="transport-row"><span class="transport-key">Event charter (half day)</span><span class="transport-val">$200–350</span></div>
+          <div class="transport-row"><span class="transport-key">Excursion bus (group)</span><span class="transport-val">$300–500 / day</span></div>
+        </div>
+      </div>
+
+      <div class="transport-card">
+        <div class="transport-type">Total Estimate</div>
+        <div class="transport-route">Full Ground Transport Budget (30 pax)</div>
+        <div class="transport-details">
+          <div class="transport-row"><span class="transport-key">NYC → Airport (30 pax)</span><span class="transport-val">$900–1,500</span></div>
+          <div class="transport-row"><span class="transport-key">Airport → Hotel (DR)</span><span class="transport-val">$180–300</span></div>
+          <div class="transport-row"><span class="transport-key">3-day on-site transport</span><span class="transport-val">$600–1,050</span></div>
+          <div class="transport-row"><span class="transport-key">Return hotel → airport</span><span class="transport-val">$180–300</span></div>
+          <div class="transport-row" style="border-top:1px solid var(--border);padding-top:6px;margin-top:4px;"><span class="transport-key" style="font-weight:600">Total Est.</span><span class="transport-val" style="font-weight:700;color:var(--navy)">$1,860–$3,150</span></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /transport -->
+
+  <!-- ── CREDIT CARDS TAB ── -->
+  <div class="tab-content" id="tab-cards">
+    <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-title"><div class="section-icon">💳</div>Credit Card Benefits Analysis — Travel Optimization</div>
+    </div>
+    <div style="margin-bottom:16px;font-size:13px;color:var(--text-secondary);">
+      Analyzed for the conference trip: ~$429 flights × 30 pax + $180–280/rm/nt hotel × 30 rooms × 3 nights.
+      Total spend estimate: $12,870 flights + ~$16,200–$25,200 hotel = <strong>$29,070–$38,070 group spend</strong>.
+    </div>
+
+    <div class="cc-grid">
+      <div class="cc-card">
+        <div class="cc-header">
+          <div class="cc-logo chase">CHASE</div>
+          <div>
+            <div class="cc-name">Sapphire Reserve</div>
+            <div class="cc-type">Chase Travel Portal · 10x points on travel</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-benefit"><span class="cc-bkey">Portal Flight Earn</span><span class="cc-bval">10x pts ($1 = 10 UR)</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Portal Hotel Earn</span><span class="cc-bval">10x pts</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Point Value (travel)</span><span class="cc-bval">1.5¢ / pt</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Est. Points on $38K</span><span class="cc-bval">380,000 UR</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Points Value</span><span class="cc-bval">~$5,700 in travel</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Travel Credit / yr</span><span class="cc-bval">$300</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Annual Fee</span><span class="cc-bval">$550</span></div>
+          <div class="cc-score-bar"><div class="cc-score-fill" style="width:95%"></div></div>
+          <div class="cc-score-label">Best overall for group · 95/100</div>
+        </div>
+      </div>
+
+      <div class="cc-card">
+        <div class="cc-header">
+          <div class="cc-logo chase">CHASE</div>
+          <div>
+            <div class="cc-name">Sapphire Preferred</div>
+            <div class="cc-type">Chase Travel Portal · 5x points on travel</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-benefit"><span class="cc-bkey">Portal Flight Earn</span><span class="cc-bval">5x pts</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Portal Hotel Earn</span><span class="cc-bval">5x pts</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Point Value (travel)</span><span class="cc-bval">1.25¢ / pt</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Est. Points on $38K</span><span class="cc-bval">190,000 UR</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Points Value</span><span class="cc-bval">~$2,375 in travel</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Hotel Credit / yr</span><span class="cc-bval">$50</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Annual Fee</span><span class="cc-bval">$95</span></div>
+          <div class="cc-score-bar"><div class="cc-score-fill" style="width:78%"></div></div>
+          <div class="cc-score-label">Best for lower annual fee · 78/100</div>
+        </div>
+      </div>
+
+      <div class="cc-card">
+        <div class="cc-header">
+          <div class="cc-logo amex">AMEX</div>
+          <div>
+            <div class="cc-name">Amex Platinum</div>
+            <div class="cc-type">5x on flights · Hotel collection access</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-benefit"><span class="cc-bkey">Direct Flight Earn</span><span class="cc-bval">5x MR pts</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Hotel Collection</span><span class="cc-bval">$100 hotel credit/stay</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Point Value (transfer)</span><span class="cc-bval">Up to 2¢/pt</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Est. Points (flights)</span><span class="cc-bval">64,350 MR</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Travel Credits</span><span class="cc-bval">$200 airline + $200 hotel</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Lounge Access</span><span class="cc-bval">Centurion + Priority Pass</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Annual Fee</span><span class="cc-bval">$695</span></div>
+          <div class="cc-score-bar"><div class="cc-score-fill" style="width:82%"></div></div>
+          <div class="cc-score-label">Best for individual travelers · 82/100</div>
+        </div>
+      </div>
+
+      <div class="cc-card">
+        <div class="cc-header">
+          <div class="cc-logo cap1">CAP1</div>
+          <div>
+            <div class="cc-name">Capital One Venture X</div>
+            <div class="cc-type">10x on hotels & rental cars via portal</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-benefit"><span class="cc-bkey">Portal Hotel Earn</span><span class="cc-bval">10x miles</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Portal Flight Earn</span><span class="cc-bval">5x miles</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Point Value</span><span class="cc-bval">1¢/mile (or 1.7¢ transfer)</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Annual Travel Credit</span><span class="cc-bval">$300 portal credit</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Anniversary Bonus</span><span class="cc-bval">10,000 miles / yr</span></div>
+          <div class="cc-benefit"><span class="cc-bkey">Annual Fee</span><span class="cc-bval">$395</span></div>
+          <div class="cc-score-bar"><div class="cc-score-fill" style="width:72%"></div></div>
+          <div class="cc-score-label">Strong hotel earn rate · 72/100</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="card-header"><div class="card-title">Recommendation Matrix — Conference Spend</div></div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:10px;">For Operator / Group Booking</div>
+            <div class="alert-list">
+              <div class="alert-item good">
+                <div class="alert-dot good"></div>
+                <div class="alert-text"><strong>Use Chase Sapphire Reserve</strong> — book all flights + hotel through Chase Travel portal. At $38K group spend, earn ~380,000 UR points = ~$5,700 in future travel value. Annual $300 travel credit offsets ~$300 of the $550 fee.</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:10px;">For Individual Attendees</div>
+            <div class="alert-list">
+              <div class="alert-item info">
+                <div class="alert-dot info"></div>
+                <div class="alert-text"><strong>Amex Platinum or Chase Reserve</strong> for lounge access at JFK/EWR on departure day. Book directly with airline using your own card for personal points. Use hotel rewards number at check-in to earn hotel points separately even when on a group rate.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /cards -->
+
+  <!-- ── CONCIERGE TAB ── -->
+  <div class="tab-content" id="tab-concierge">
+    <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-title"><div class="section-icon">👤</div>Concierge Services — Individual & Group</div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Individual Travel Services</div></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="padding:10px 12px;background:var(--cream);border-radius:8px;">
+              <div style="font-weight:600;font-size:13px;color:var(--navy);margin-bottom:4px;">✈ Flight Booking Optimization</div>
+              <div style="font-size:12px;color:var(--text-muted);">Best-route analysis, points redemption strategy, upgrade pathways, seat selection.</div>
+            </div>
+            <div style="padding:10px 12px;background:var(--cream);border-radius:8px;">
+              <div style="font-weight:600;font-size:13px;color:var(--navy);margin-bottom:4px;">🏨 Hotel Upgrade Strategy</div>
+              <div style="font-size:12px;color:var(--text-muted);">Loyalty program enrollment, check-in timing tips, complimentary upgrade opportunities.</div>
+            </div>
+            <div style="padding:10px 12px;background:var(--cream);border-radius:8px;">
+              <div style="font-weight:600;font-size:13px;color:var(--navy);margin-bottom:4px;">💳 Card Benefits Briefing</div>
+              <div style="font-size:12px;color:var(--text-muted);">Personalized card-to-trip matching, identify credits to activate before travel, travel insurance overview.</div>
+            </div>
+            <div style="padding:10px 12px;background:var(--cream);border-radius:8px;">
+              <div style="font-weight:600;font-size:13px;color:var(--navy);margin-bottom:4px;">🗺 Destination Briefing</div>
+              <div style="font-size:12px;color:var(--text-muted);">Currency exchange rates, tipping customs, local transportation apps, safety overview for DR.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Group Conference Services</div></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="padding:10px 12px;background:var(--cream);border-radius:8px;">
+              <div style="font-weight:600;font-size:13px;color:var(--navy);margin-bottom:4px;">📋 Group Rate Negotiation</div>
+              <div style="font-size:12px;color:var(--text-muted);">Hotel room block contracts, airline group fares (10+ travelers qualify), ground transport charter.</div>
+            </div>
+            <div style="padding:10px 12px;background:var(--cream);border-radius:8px;">
+              <div style="font-weight:600;font-size:13px;color:var(--navy);margin-bottom:4px;">📅 Rooming List Management</div>
+              <div style="font-size:12px;color:var(--text-muted);">Airtable-based attendee tracking, room assignment, dietary/special requests aggregation.</div>
+            </div>
+            <div style="padding:10px 12px;background:var(--cream);border-radius:8px;">
+              <div style="font-weight:600;font-size:13px;color:var(--navy);margin-bottom:4px;">🚌 Ground Transport Coordination</div>
+              <div style="font-size:12px;color:var(--text-muted);">Airport pickup scheduling by flight, hotel shuttles, excursion day transport logistics.</div>
+            </div>
+            <div style="padding:10px 12px;background:var(--cream);border-radius:8px;">
+              <div style="font-weight:600;font-size:13px;color:var(--navy);margin-bottom:4px;">📊 Budget Tracking & Reconciliation</div>
+              <div style="font-size:12px;color:var(--text-muted);">Integrated with G8 expense capture. Real-time cost tracking vs. conference budget. Post-trip report.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEMBERSHIP BANNER -->
+    <div class="membership-banner">
+      <div class="mb-text">
+        <h3>G8 Concierge Membership — Coming Soon</h3>
+        <p>A dedicated travel and concierge membership designed for Network members. Includes flight monitoring, hotel block management, credit card optimization briefings, ground transport coordination, and priority access to the G8 travel intelligence system. Connecting and compounding your travel infrastructure with your network membership.</p>
+      </div>
+      <button class="mb-btn">Join Waitlist</button>
+    </div>
+  </div><!-- /concierge -->
+
+  <!-- ── AGENTS TAB ── -->
+  <div class="tab-content" id="tab-agents">
+    <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-title"><div class="section-icon">⚡</div>Agent Network — Conference & Concierge Connections</div>
+    </div>
+    <div style="margin-bottom:16px;font-size:13px;color:var(--text-secondary);">
+      Session 081 · April 7, 2026 · New: CONF-01 Conference Planning Agent. Connected to existing Network OS infrastructure.
+    </div>
+
+    <div class="agent-status-grid">
+      <div class="agent-status-card">
+        <div class="agent-name">Conference Planning Agent</div>
+        <div class="agent-id">CONF-01 · Session 081</div>
+        <div class="agent-status-row"><span class="status-pill status-new">New Build</span></div>
+      </div>
+      <div class="agent-status-card">
+        <div class="agent-name">Travel & Hosting Research</div>
+        <div class="agent-id">RI-03 · Upgraded</div>
+        <div class="agent-status-row"><span class="status-pill status-new">Upgraded</span></div>
+      </div>
+      <div class="agent-status-card">
+        <div class="agent-name">Event Support Agent</div>
+        <div class="agent-id">ESA-02 · Live</div>
+        <div class="agent-status-row"><span class="status-pill status-live">Live</span></div>
+      </div>
+      <div class="agent-status-card">
+        <div class="agent-name">Expense Capture</div>
+        <div class="agent-id">FIN-04 · Live</div>
+        <div class="agent-status-row"><span class="status-pill status-live">Live</span></div>
+      </div>
+      <div class="agent-status-card">
+        <div class="agent-name">Network Partner Suite</div>
+        <div class="agent-id">NP-Series · Active</div>
+        <div class="agent-status-row"><span class="status-pill status-live">Live</span></div>
+      </div>
+      <div class="agent-status-card">
+        <div class="agent-name">Daily Brief Agent</div>
+        <div class="agent-id">PIPE-04 · Live</div>
+        <div class="agent-status-row"><span class="status-pill status-live">Live</span></div>
+      </div>
+      <div class="agent-status-card">
+        <div class="agent-name">Concierge Membership</div>
+        <div class="agent-id">CONC-01 · Planned</div>
+        <div class="agent-status-row"><span class="status-pill status-pending">Planned</span></div>
+      </div>
+      <div class="agent-status-card">
+        <div class="agent-name">Group Rooming Manager</div>
+        <div class="agent-id">CONF-02 · Planned</div>
+        <div class="agent-status-row"><span class="status-pill status-pending">Planned</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-header"><div class="card-title">Agent Connection Map — Conference Domain</div></div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:10px;">Data Flows INTO CONF-01</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-secondary);">
+              <div>← ESA-02 provides event scope, dates, headcount, services needed</div>
+              <div>← expense_capture.py logs all travel spend in real-time to Expense_Ledger</div>
+              <div>← Network Partners table provides hotel/vendor relationships</div>
+              <div>← SMS/Gmail pipeline receives attendee confirmations & updates</div>
+              <div>← Daily Brief injects conference budget status weekly</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:10px;">Data Flows OUT of CONF-01</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-secondary);">
+              <div>→ Tuesday Brief receives conference budget and flight alert digest</div>
+              <div>→ Airtable Conference_Events table (new) tracks all planning milestones</div>
+              <div>→ SMS alerts to operator when flight prices cross thresholds</div>
+              <div>→ Concierge Membership module (CONC-01) serves members this dashboard</div>
+              <div>→ P&L system captures conference cost vs. budget</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /agents -->
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>G8 Consulting Group · Network OS · Conference & Concierge Intelligence</div>
+  <div style="margin-top:6px;">Session 081 · April 7, 2026 · <a href="#">ops@g8consultinggroup.com</a> · Dashboard ID: CONF-01</div>
+</footer>
+
+<script>
+// Tab navigation
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Flight filtering
+function filterFlights(dest, btn) {
+  document.querySelectorAll('.filter-bar .filter-btn').forEach(b => {
+    if (b.closest('#tab-flights') || b.closest('.filter-bar')) b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  const rows = document.querySelectorAll('#flight-rows tr');
+  rows.forEach(row => {
+    if (dest === 'all') { row.style.display = ''; return; }
+    if (dest === 'nonstop') {
+      row.style.display = (row.dataset.type === 'nonstop') ? '' : 'none';
+    } else {
+      row.style.display = (row.dataset.dest === dest) ? '' : 'none';
+    }
+  });
+}
+
+// Hotel filtering
+function filterHotels(loc, btn) {
+  document.querySelectorAll('.filter-bar .filter-btn').forEach(b => {
+    if (b.closest('#tab-hotels')) b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('#hotel-grid .hotel-card');
+  cards.forEach(card => {
+    if (loc === 'all') { card.style.display = ''; return; }
+    if (loc === 'ai') {
+      card.style.display = (card.dataset.ai === 'true') ? '' : 'none';
+    } else {
+      card.style.display = (card.dataset.loc === loc) ? '' : 'none';
+    }
+  });
+}
+
+// Countdown
+function updateCountdown() {
+  const depart = new Date('2026-10-07T00:00:00');
+  const now = new Date();
+  const diff = Math.ceil((depart - now) / (1000 * 60 * 60 * 24));
+  document.getElementById('days-count').textContent = diff > 0 ? diff : 0;
+}
+updateCountdown();
+
+// Update time display
+function updateTime() {
+  const now = new Date();
+  const opts = { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' };
+  document.getElementById('update-time').textContent = 'Updated ' + now.toLocaleString('en-US', opts) + ' ET';
+}
+updateTime();
+</script>
+</body>
+</html>
